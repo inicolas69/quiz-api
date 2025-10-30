@@ -1,0 +1,77 @@
+# Omakase Ruby styling for Rails
+inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+
+# Inherit from .rubocop_todo.yml to manage existing offenses
+inherit_from: .rubocop_todo.yml
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.3
+  Exclude:
+    - "db/schema.rb"
+    - "db/cable_schema.rb"
+    - "db/cache_schema.rb"
+    - "db/queue_schema.rb"
+    - "bin/**/*"
+    - "node_modules/**/*"
+    - "vendor/**/*"
+    - "tmp/**/*"
+    - "log/**/*"
+    - "storage/**/*"
+
+# Overwrite or add rules to create your own house style
+
+# Permet des méthodes un peu plus longues
+Metrics/MethodLength:
+  Max: 15
+  Exclude:
+    - "spec/**/*"
+
+# Permet des blocs un peu plus longs dans les specs
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "config/**/*"
+    - "db/**/*"
+
+# Permet des classes un peu plus longues
+Metrics/ClassLength:
+  Max: 150
+  Exclude:
+    - "spec/**/*"
+
+# Style de documentation
+Style/Documentation:
+  Enabled: false
+
+# Permet les chaînes multilignes
+Style/MultilineBlockChain:
+  Enabled: false
+
+# Permet l'utilisation de `and` et `or` pour le flow control
+Style/AndOr:
+  EnforcedStyle: conditionals
+
+# Permet les strings avec simple quote pour interpolation
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+# Permet les hash rockets pour compatibilité
+Style/HashSyntax:
+  EnforcedShorthandSyntax: either
+
+# Layout preferences
+Layout/LineLength:
+  Max: 120
+  Exclude:
+    - "config/**/*"
+    - "spec/**/*"
+
+# Rails specific
+Rails/I18nLocaleTexts:
+  Enabled: false
+
+Rails/SkipsModelValidations:
+  Enabled: false
+  Exclude:
+    - "spec/**/*"
